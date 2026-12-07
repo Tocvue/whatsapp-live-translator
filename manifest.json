@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "WhatsApp 多语言实时翻译",
+  "version": "0.2.13",
+  "description": "在 WhatsApp Web 中自动识别并翻译客户聊天，支持本机与 DeepSeek Flash 翻译 Agent。",
+  "permissions": ["storage", "nativeMessaging"],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["translator-bridge.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "WhatsApp 多语言翻译",
+    "default_popup": "popup.html"
+  }
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WhatsApp 多语言翻译</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand-mark">译</div>
+        <div>
+          <h1>WhatsApp 多语言翻译</h1>
+          <p>自动识别客户语言，按你的目标翻译</p>
+        </div>
+      </header>
+
+      <section class="switch-row">
+        <div>
+          <strong>自动翻译客户消息</strong>
+          <p>只翻译消息正文，跳过引用内容</p>
+        </div>
+        <label class="switch" aria-label="自动翻译客户消息">
+          <input id="enabled" type="checkbox">
+          <span></span>
+        </label>
+      </section>
+
+      <section class="switch-row">
+        <div>
+          <strong>自动翻译我发出的消息</strong>
+          <p>在聊天记录中显示中文译文，方便回看</p>
+        </div>
+        <label class="switch" aria-label="自动翻译我发出的消息">
+          <input id="outgoing-enabled" type="checkbox">
+          <span></span>
+        </label>
+      </section>
+
+      <section class="settings-card">
+        <label for="provider">翻译方式</label>
+        <select id="provider">
+          <option value="local">本机翻译 · 西班牙语 ↔ 中文</option>
+          <option value="deepseek">DeepSeek Flash · 翻译 Agent</option>
+        </select>
+        <p id="provider-note" class="hint"></p>
+
+        <label for="incoming-target">客户消息翻译成</label>
+        <select id="incoming-target">
+          <option value="zh">简体中文</option>
+          <option value="en">英语</option>
+          <option value="es">西班牙语</option>
+          <option value="fr">法语</option>
+          <option value="de">德语</option>
+          <option value="pt-BR">葡萄牙语（巴西）</option>
+          <option value="pt-PT">葡萄牙语（葡萄牙）</option>
+          <option value="ar">阿拉伯语</option>
+          <option value="it">意大利语</option>
+          <option value="ko">韩语</option>
+          <option value="ja">日语</option>
+        </select>
+
+        <label for="outgoing-target">我的回复翻译成</label>
+        <select id="outgoing-target">
+          <option value="auto">自动匹配客户最近使用的语言</option>
+          <option value="zh">简体中文</option>
+          <option value="en">英语</option>
+          <option value="es">西班牙语</option>
+          <option value="fr">法语</option>
+          <option value="de">德语</option>
+          <option value="pt-BR">葡萄牙语（巴西）</option>
+          <option value="pt-PT">葡萄牙语（葡萄牙）</option>
+          <option value="ar">阿拉伯语</option>
+          <option value="it">意大利语</option>
+          <option value="ko">韩语</option>
+          <option value="ja">日语</option>
+        </select>
+        <p class="hint">葡萄牙语自动检测时默认按巴西葡语回复；如需欧洲葡语，可在此手动选择。</p>
+      </section>
+
+      <section class="setup-card api-key-card">
+        <h2>DeepSeek API Key</h2>
+        <label for="api-key">API Key</label>
+        <input id="api-key" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="粘贴 DeepSeek API Key">
+        <div class="button-row">
+          <button id="test-api-key" type="button">测试连接</button>
+          <button id="save-api-key" class="secondary" type="button" disabled>保存</button>
+        </div>
+        <div id="key-status" class="status" role="status">检查本机 Keychain…</div>
+        <p class="hint">测试会向 DeepSeek API 发送此 Key 和一条固定测试提示，不会发送聊天内容。测试通过后点“保存”；Key 仅存入本机 macOS 钥匙串，不写入 Chrome 同步设置。</p>
+      </section>
+
+      <section class="setup-card">
+        <h2>设置状态</h2>
+        <div id="status" class="status" role="status">读取设置…</div>
+        <p id="cloud-setup" class="hint" hidden>首次使用：先运行 <code>native-host/install.command</code> 注册本机助手，再在上方输入 API Key、测试连接并保存。</p>
+      </section>
+
+      <section class="howto">
+        <strong>在聊天里使用</strong>
+        <ol>
+          <li>DeepSeek Agent 自动识别中、英、西、德、韩、日、法、葡、阿、意等客户消息语言，并翻译客户消息。</li>
+          <li>中文回复默认自动匹配该客户最近一条消息的语言，也可以手动指定。</li>
+          <li>聊天记录会显示你发出的消息对应的中文译文；草稿翻译先预览，不会自动发送。</li>
+        </ol>
+      </section>
+      <footer id="privacy-note">本机模式只处理西语和中文。选择 DeepSeek 后，开启的自动翻译会把相应的客户消息或你发出的消息正文，以及最近最多 3 条文字上下文发送给 DeepSeek API；点击“翻译草稿”时也会发送草稿和必要的客户消息用于识别语种。图片、语音和文件不会读取。API Key 保存在本机钥匙串。</footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

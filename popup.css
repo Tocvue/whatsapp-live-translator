@@ -1,0 +1,55 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #17201c;
+  background: #f5f8f6;
+}
+
+* { box-sizing: border-box; }
+body { width: 360px; max-height: min(720px, 90vh); margin: 0; overflow-y: auto; }
+main { padding: 18px; }
+header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.brand-mark {
+  width: 42px; height: 42px; display: grid; place-items: center;
+  border-radius: 14px; background: #16a36a; color: white; font-size: 20px; font-weight: 700;
+}
+h1 { margin: 0; font-size: 16px; }
+header p, .switch-row p { margin: 4px 0 0; color: #69756f; font-size: 12px; }
+.switch-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px; background: white; border: 1px solid #e2e9e5; border-radius: 12px;
+}
+.switch-row + .switch-row { margin-top: 8px; }
+.switch-row strong, .howto strong { font-size: 13px; }
+.switch { position: relative; flex: 0 0 auto; width: 42px; height: 24px; }
+.switch input { width: 0; height: 0; opacity: 0; }
+.switch span { position: absolute; inset: 0; border-radius: 20px; background: #c9d1cc; cursor: pointer; transition: .18s; }
+.switch span::before { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; background: white; border-radius: 50%; transition: .18s; }
+.switch input:checked + span { background: #18a66c; }
+.switch input:checked + span::before { transform: translateX(18px); }
+.setup-card { margin-top: 12px; padding: 14px; background: white; border: 1px solid #e2e9e5; border-radius: 12px; }
+h2 { margin: 0 0 7px; font-size: 13px; }
+.setup-card p, .howto li, footer { color: #69756f; font-size: 12px; line-height: 1.55; }
+.setup-card p { margin: 0 0 12px; }
+button { width: 100%; border: 0; border-radius: 9px; padding: 10px 12px; color: white; background: #128c5b; font-size: 13px; font-weight: 650; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .56; }
+.button-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.button-row .secondary { color: #214337; background: #e7efeb; }
+.api-key-card label { display: block; margin: 8px 0 5px; font-size: 12px; font-weight: 650; }
+.api-key-card input[type="password"] { width: 100%; border: 1px solid #d8e1dc; border-radius: 8px; padding: 10px; color: #17201c; background: #fff; font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.api-key-card input[type="password"]:focus { outline: 2px solid #8bd0b0; border-color: #128c5b; }
+.api-key-card .hint { margin: 9px 0 0; }
+.status { min-height: 18px; margin-top: 9px; color: #53625b; font-size: 11px; }
+.status.error { color: #a13c32; }
+.settings-card { display: grid; gap: 7px; margin-top: 12px; padding: 14px; background: white; border: 1px solid #e2e9e5; border-radius: 12px; }
+.settings-card label { margin-top: 3px; font-size: 12px; font-weight: 650; }
+.settings-card select { width: 100%; border: 1px solid #d8e1dc; border-radius: 8px; padding: 9px 10px; background: #fff; color: #17201c; font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.settings-card select:disabled { background: #f2f4f3; color: #68756e; }
+.hint { color: #69756f; font-size: 11px; line-height: 1.5; }
+.settings-card .hint { margin: 0 0 3px; }
+.setup-card .hint { margin: 10px 0 0; }
+.setup-card code { color: #33433a; font-size: 10px; }
+.howto { margin: 15px 2px 10px; }
+.howto ol { padding-left: 18px; margin: 7px 0 0; }
+.howto li + li { margin-top: 4px; }
+footer { border-top: 1px solid #e2e9e5; padding-top: 10px; }

@@ -1,0 +1,84 @@
+.wtx-translation {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  width: fit-content !important;
+  max-width: min(480px, 82vw) !important;
+  margin: 5px 0 1px !important;
+  padding: 6px 9px !important;
+  border-left: 3px solid #16a36a !important;
+  border-radius: 5px !important;
+  background: rgba(19, 143, 92, .08) !important;
+  color: #34443b !important;
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  text-align: left !important;
+}
+.wtx-label { color: #13844f !important; font-size: 10px !important; font-weight: 700 !important; }
+.wtx-body { font-size: 13px !important; }
+.wtx-body[dir="rtl"] { text-align: right !important; }
+.wtx-error { border-left-color: #bd5547 !important; color: #8b342b !important; }
+#wtx-compose-button {
+  position: static !important;
+  z-index: 999999 !important;
+  flex: 0 0 auto !important;
+  min-width: 84px !important;
+  margin: 0 8px !important;
+  border: 0 !important;
+  border-radius: 18px !important;
+  padding: 8px 12px !important;
+  background: #128c5b !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .18) !important;
+  color: #fff !important;
+  font: 600 12px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  cursor: pointer !important;
+}
+#wtx-compose-button[data-floating="true"] { position: fixed !important; right: 22px !important; bottom: 88px !important; }
+#wtx-compose-button:disabled { opacity: .7 !important; cursor: progress !important; }
+#wtx-setup {
+  position: fixed !important;
+  z-index: 999998 !important;
+  top: 156px !important;
+  right: 22px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+  width: min(340px, calc(100vw - 36px)) !important;
+  box-sizing: border-box !important;
+  border: 1px solid #d8e1dc !important;
+  border-radius: 12px !important;
+  padding: 13px !important;
+  background: #fff !important;
+  box-shadow: 0 5px 24px rgba(21, 46, 34, .2) !important;
+  color: #17201c !important;
+  font: 12px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+#wtx-setup strong { font-size: 13px !important; }
+#wtx-setup span { color: #69756f !important; }
+#wtx-setup button { align-self: flex-start !important; border: 0 !important; border-radius: 8px !important; padding: 8px 11px !important; background: #128c5b !important; color: #fff !important; font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important; cursor: pointer !important; }
+#wtx-setup button:disabled { opacity: .7 !important; cursor: progress !important; }
+#wtx-preview, #wtx-notice {
+  position: fixed !important;
+  z-index: 1000000 !important;
+  right: 22px !important;
+  bottom: 82px !important;
+  width: min(390px, calc(100vw - 36px)) !important;
+  box-sizing: border-box !important;
+  border: 1px solid #d8e1dc !important;
+  border-radius: 12px !important;
+  padding: 13px !important;
+  background: #fff !important;
+  box-shadow: 0 5px 24px rgba(21, 46, 34, .2) !important;
+  color: #17201c !important;
+  font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+.wtx-preview-heading { margin-bottom: 7px !important; color: #128c5b !important; font-weight: 700 !important; }
+.wtx-preview-source { margin-bottom: 8px !important; color: #77827c !important; font-size: 12px !important; }
+.wtx-preview-result { padding: 9px !important; border-radius: 7px !important; background: #f2f7f4 !important; white-space: pre-wrap !important; overflow-wrap: anywhere !important; }
+.wtx-preview-result[dir="rtl"] { text-align: right !important; }
+.wtx-preview-actions { display: flex !important; gap: 8px !important; margin-top: 10px !important; }
+.wtx-preview-actions button { flex: 1 !important; border: 0 !important; border-radius: 7px !important; padding: 8px !important; background: #128c5b !important; color: white !important; font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important; cursor: pointer !important; }
+.wtx-preview-actions button.wtx-secondary { flex: 0 0 70px !important; background: #edf1ee !important; color: #33433a !important; }
+#wtx-notice { width: auto !important; max-width: min(410px, calc(100vw - 36px)) !important; bottom: 84px !important; }
+#wtx-notice.wtx-error { border-color: #e4b6b0 !important; color: #8b342b !important; }
